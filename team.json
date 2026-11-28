@@ -18,21 +18,21 @@
     ]
   },
   {
-    "species": "chingling",
+    "species": "chinchou",
     "moves": [
-      "psychic",
-      "shadow-ball",
-      "signal-beam",
-      "shock-wave"
+      "hydro-pump",
+      "thunderbolt",
+      "ice-beam",
+      "signal-beam"
     ]
   },
   {
-    "species": "grovyle",
+    "species": "lombre",
     "moves": [
+      "hydro-pump",
       "energy-ball",
-      "swift",
-      "x-scissor",
-      "brick-break"
+      "ice-beam",
+      "strength"
     ]
   },
   {
