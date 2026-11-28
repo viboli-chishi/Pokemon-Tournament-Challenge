@@ -45,12 +45,12 @@
     ]
   },
   {
-    "species": "typhlosion",
+    "species": "garchomp",
     "moves": [
-      "flamethrower",
-      "focus-blast",
-      "quick-attack",
-      "earthquake"
+      "earthquake",
+      "dragon-claw",
+      "stone-edge",
+      "aqua-tail"
     ]
   }
 ]
