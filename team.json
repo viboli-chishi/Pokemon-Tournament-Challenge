@@ -1,0 +1,56 @@
+[
+  {
+    "species": "weavile",
+    "moves": [
+      "ice-punch",
+      "night-slash",
+      "poison-jab",
+      "quick-attack"
+    ]
+  },
+  {
+    "species": "shedinja",
+    "moves": [
+      "x-scissor",
+      "shadow-claw",
+      "shadow-sneak",
+      "aerial-ace"
+    ]
+  },
+  {
+    "species": "chingling",
+    "moves": [
+      "psychic",
+      "shadow-ball",
+      "signal-beam",
+      "shock-wave"
+    ]
+  },
+  {
+    "species": "grovyle",
+    "moves": [
+      "energy-ball",
+      "swift",
+      "x-scissor",
+      "brick-break"
+    ]
+  },
+  {
+    "species": "heracross",
+    "moves": [
+      "megahorn",
+      "brick-break",
+      "double-edge",
+      "earthquake"
+    ]
+  },
+  {
+    "species": "typhlosion",
+    "moves": [
+      "flamethrower",
+      "focus-blast",
+      "quick-attack",
+      "earthquake"
+    ]
+  }
+]
