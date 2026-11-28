@@ -1,11 +1,11 @@
 # Cynthia's Gauntlet submission
 
 ## Files
-- `team.json`: our team of six (39 of 40 points)
-- `policy.py`: our battle policy
+- `team.json`: my team of six Pokémon (39 of 40 points)
+- `policy.py`: my battle policy
 - `README.md`: this file
 
-## Team (in order; Weavile leads)
+## My team (in order; Weavile leads)
 | Pokemon | Moves |
 |---|---|
 | Weavile | Ice Punch, Night Slash, Poison Jab, Quick Attack |
@@ -16,13 +16,13 @@
 | Typhlosion | Flamethrower, Focus Blast, Quick Attack, Earthquake |
 
 ## Strategy
-We combined type coverage with three priority moves (two Quick Attacks and Shadow Sneak). We compared team and policy versions on the same sets of battle seeds.
+My team combines type coverage with three priority moves (two Quick Attacks and Shadow Sneak). I chose it by comparing team and policy versions on the same sets of battle seeds, with Claude running the tests.
 
-## What the policy does
-It estimates damage from its own built-in species, move and type tables, using the visible opponent and the moves it has revealed. It also guesses same-type threats when fewer than four moves are revealed.
+## What my policy does
+My policy estimates damage from its own built-in species, move and type tables, using the visible opponent and the moves it has revealed. It also guesses same-type threats when fewer than four moves are revealed.
 
 - **Knockouts:** looks for a priority knockout first. Among other usable knockouts, it takes moves within 5 percentage points of the best accuracy, then prefers non-recoil moves and more remaining PP.
-- **Enemy priority:** accounts for revealed enemy priority moves that could knock us out before we act.
+- **Enemy priority:** accounts for revealed enemy priority moves that could knock out my Pokémon before it acts.
 - **Preserving Pokemon:** may switch out a fast Pokemon or priority user instead of losing it for under 20% damage, if a safer, better teammate is available.
 - **Last-chance priority:** otherwise, uses a damaging priority move when about to faint before a normal move.
 - **Lethal recoil:** avoids it if another move or an available teammate can damage the enemy.
@@ -39,12 +39,13 @@ In-browser simulator engine, against Cynthia's public team, with this team and p
 | 300000-300199 | 156 / 200 |
 | 400000-400199 | 143 / 200 |
 
-We also used these seeds to compare versions, and these tests do not cover Cynthia's hidden teams.
+I also used these seeds to compare versions, so they are not an independent check of my final choice. These tests do not cover Cynthia's hidden teams.
 
 ## Who did what
-- [Name 1]: [work done]
-- [Name 2]: [work done]
-- AI assistance (Claude): helped build and compare teams, wrote the policy code and this README draft, and ran the tests. [Edit to show which ideas and rules came from team members.]
+I entered this competition on my own.
+
+- **My work:** I suggested team composition and move changes, including adding priority moves. I asked for a last-chance priority rule and later specified four policy rules: priority knockouts, safer knockout move choice, preserving useful Pokémon and handling lethal recoil. I decided what to test next.
+- **AI assistance:** I used Claude to help build and compare teams, write the policy code, run the tests and draft this README. Claude also suggested extending the enemy priority check to more of the policy, and I asked it to test that change.
 
 ## How to run
 1. Open https://cynthias-gauntlet.onrender.com/
