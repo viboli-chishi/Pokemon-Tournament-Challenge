@@ -1,7 +1,7 @@
 # Cynthia's Gauntlet submission
 
 ## Files
-- `team.json`: my team of six Pokémon (39 of 40 points)
+- `team.json`: my team of six Pokémon (40 of 40 points)
 - `policy.py`: my battle policy
 - `README.md`: this file
 
@@ -13,10 +13,10 @@
 | Chingling | Psychic, Shadow Ball, Signal Beam, Shock Wave |
 | Grovyle | Energy Ball, Swift, X-Scissor, Brick Break |
 | Heracross | Megahorn, Brick Break, Double-Edge, Earthquake |
-| Typhlosion | Flamethrower, Focus Blast, Quick Attack, Earthquake |
+| Garchomp | Earthquake, Dragon Claw, Stone Edge, Aqua Tail |
 
 ## Strategy
-My team combines type coverage with three priority moves (two Quick Attacks and Shadow Sneak). I chose it by comparing team and policy versions on the same sets of battle seeds, with Claude running the tests.
+My team combines type coverage with two priority moves (Quick Attack and Shadow Sneak). I chose it by comparing team and policy versions on the same sets of battle seeds, with Claude running the tests. I replaced Typhlosion with Garchomp after stress tests showed a serious weakness against Fire teams. Several team members are still weak to Fire.
 
 ## What my policy does
 My policy estimates damage from its own built-in species, move and type tables, using the visible opponent and the moves it has revealed. It also guesses same-type threats when fewer than four moves are revealed.
@@ -36,16 +36,19 @@ In-browser simulator engine, against Cynthia's public team, with this team and p
 
 | Seeds | Wins |
 |---|---|
-| 300000-300199 | 156 / 200 |
-| 400000-400199 | 143 / 200 |
+| 300000-300199 | 161 / 200 |
+| 400000-400199 | 157 / 200 |
+| 500000-500199 | 154 / 200 |
 
-I also used these seeds to compare versions, so they are not an independent check of my final choice. These tests do not cover Cynthia's hidden teams.
+The first two sets were also used to compare versions. The third set was not used to choose the Garchomp swap, although my earlier choices were still made against this same public team. These tests do not cover Cynthia's hidden teams.
+
+I also used custom enemy teams in a simplified simulator that Claude wrote. It is only an approximate stress test: it did not match the website's results closely, so its win rates are not reported as expected performance.
 
 ## Who did what
 I entered this competition on my own.
 
-- **My work:** I suggested team composition and move changes, including adding priority moves. I asked for a last-chance priority rule and later specified four policy rules: priority knockouts, safer knockout move choice, preserving useful Pokémon and handling lethal recoil. I decided what to test next.
-- **AI assistance:** I used Claude to help build and compare teams, write the policy code, run the tests and draft this README. Claude also suggested extending the enemy priority check to more of the policy, and I asked it to test that change.
+- **My work:** I suggested team and move changes, including adding priority moves. I asked for a last-chance priority rule and later specified four policy rules: priority knockouts, safer knockout move choice, preserving useful Pokémon and handling lethal recoil. I also asked for tests against custom enemy teams and for changes to reduce the Fire weakness. I decided what to test next.
+- **AI assistance:** I used Claude to help build and compare teams, write the policy code, write the simplified stress-test simulator, run the tests and draft this README. Claude also suggested extending the enemy priority check to more of the policy, and I asked it to test that change.
 
 ## How to run
 1. Open https://cynthias-gauntlet.onrender.com/
